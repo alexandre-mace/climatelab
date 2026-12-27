@@ -1,0 +1,16 @@
+# Corrige chaque nuit les paquets qui ont une faille connue, si le site compile toujours.
+name: Security fixes
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  security-fixes:
+    permissions:
+      contents: write
+      issues: write
+    uses: alexandre-mace/dev-standards/.github/workflows/security-fixes.yml@main
